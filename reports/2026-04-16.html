@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnotClaw 日报 2026-04-16</title>
+<style>
+:root{--bg:#0a0f1e;--card:#111827;--border:#1e293b;--text:#e2e8f0;--muted:#64748b;--accent:#3b82f6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--purple:#8b5cf6;--cyan:#06b6d4;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC",sans-serif;padding:24px 16px;min-height:100vh;}
+.container{max-width:980px;margin:0 auto;}
+h1{font-size:22px;font-weight:800;margin-bottom:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:24px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;transition:border-color .2s;}
+.card:hover{border-color:#3b82f680;}
+.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--text);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{color:var(--muted);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;}
+td{padding:10px 12px;border-bottom:1px solid rgba(30,41,59,0.6);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(59,130,246,0.04);}
+.tag{background:rgba(59,130,246,0.12);color:#60a5fa;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}.purple{color:var(--purple)}
+.badge{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;}
+.badge-buy{background:rgba(16,185,129,0.15);color:#10b981;}
+.badge-sell{background:rgba(239,68,68,0.15);color:#ef4444;}
+.badge-hold{background:rgba(100,116,139,0.15);color:#94a3b8;}
+.badge-warn{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.badge-block{background:rgba(139,92,246,0.15);color:#a78bfa;}
+.back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;margin-bottom:20px;padding:6px 12px;border:1px solid var(--border);border-radius:7px;transition:all .2s;}
+.back:hover{border-color:var(--accent);color:var(--accent);}
+.summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.stat-mini{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.stat-label{color:var(--muted);font-size:11px;margin-bottom:6px;}
+.stat-val{font-size:17px;font-weight:700;}
+.reason-box{background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:14px 16px;margin-top:12px;font-size:13px;line-height:1.7;color:#cbd5e1;}
+.reason-box strong{color:var(--accent);}
+.signal-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.signal-row:last-child{border-bottom:none;}
+.signal-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.signal-body{flex:1;}
+.signal-title{font-weight:600;font-size:14px;margin-bottom:4px;}
+.signal-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+.pnl-chip{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.pnl-pos{background:rgba(16,185,129,0.15);color:#10b981;}
+.pnl-neg{background:rgba(239,68,68,0.15);color:#ef4444;}
+@media(max-width:600px){.summary-row{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="../main.html" class="back">← 返回总览</a>
+  <h1>📅 2026-04-16 日报 &nbsp;<span style="font-size:15px;font-weight:400;-webkit-text-fill-color:var(--muted)">周四</span></h1>
+  <div class="subtitle">KnotClaw 无感情交易执行系统 · 自动生成</div>
+  
+    <div class="summary-row">
+      <div class="stat-mini">
+        <div class="stat-label">大盘模式</div>
+        <div class="stat-val" style="font-size:13px;color:var(--green)">🟢 模式A Risk-On</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-label">正式账户</div>
+        <div class="stat-val">0笔操作</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-label">模拟账户</div>
+        <div class="stat-val">0笔操作</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-label">当日摘要</div>
+        <div class="stat-val" style="font-size:12px;color:var(--muted)">全线HOLD·HSBC+7.7%·EWY+15.5%·港股API超限</div>
+      </div>
+    </div>
+  
+    <div class="card">
+      <div class="card-title">🔴 正式账户持仓快照</div>
+      
+      <table>
+        <thead><tr><th>标的</th><th>收益率</th><th>状态</th><th>止损单</th></tr></thead>
+        <tbody><tr>
+          <td><span class="tag">HSBC.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+7.7%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓中</td>
+          <td style="color:var(--muted);font-size:12px">保本@$84.49</td>
+        </tr><tr>
+          <td><span class="tag">HOOD.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+8.5%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓中</td>
+          <td style="color:var(--muted);font-size:12px">$75.75(-10.4%)</td>
+        </tr><tr>
+          <td><span class="tag">EWY.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+15.5%</span></td>
+          <td style="color:var(--muted);font-size:12px">15股可操作</td>
+          <td style="color:var(--muted);font-size:12px">$133.28(锁5%)</td>
+        </tr></tbody>
+      </table>
+    </div>
+  
+  
+    <div class="card">
+      <div class="card-title">🟣 模拟账户持仓 & 操作</div>
+      
+      <table><thead><tr><th>标的</th><th>收益率</th><th>状态</th></tr></thead><tbody><tr>
+          <td><span class="tag" style="background:rgba(139,92,246,0.12);color:#a78bfa">HSBC.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+7.5%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓</td>
+        </tr><tr>
+          <td><span class="tag" style="background:rgba(139,92,246,0.12);color:#a78bfa">GOOGL.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+9.2%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓</td>
+        </tr><tr>
+          <td><span class="tag" style="background:rgba(139,92,246,0.12);color:#a78bfa">HOOD.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+3.8%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓</td>
+        </tr><tr>
+          <td><span class="tag" style="background:rgba(139,92,246,0.12);color:#a78bfa">ARM.US</span></td>
+          <td><span class="pnl-chip pnl-pos">+1.2%</span></td>
+          <td style="color:var(--muted);font-size:12px">持仓</td>
+        </tr></tbody></table>
+      
+    </div>
+  
+    <div class="card">
+      <div class="card-title">🔭 扫描信号摘要</div>
+      
+        <div class="signal-row">
+          <div class="signal-icon">⚪</div>
+          <div class="signal-body">
+            <div class="signal-title">HSBC.US — HOLD +7.7%，保本止损@$84.49</div>
+            <div class="signal-desc">RSI超买+辩论修正-8分，未达70分阈值，不加仓。移动止损持续保护</div>
+          </div>
+        </div>
+        <div class="signal-row">
+          <div class="signal-icon">⚪</div>
+          <div class="signal-body">
+            <div class="signal-title">EWY.US — HOLD +15.5%，锁定5%利润@$133.28</div>
+            <div class="signal-desc">EWY韩国ETF，已锁定最低5%利润，持续持有等待更高目标</div>
+          </div>
+        </div>
+        <div class="signal-row">
+          <div class="signal-icon">🟡</div>
+          <div class="signal-body">
+            <div class="signal-title">9992.HK — 港股API连接数超限（10/10）</div>
+            <div class="signal-desc">泡泡玛特港股分析未完成，富途OpenD连接数达上限，需优化连接复用</div>
+          </div>
+        </div>
+    </div>
+  
+    <div class="card">
+      <div class="card-title">🧠 KnotClaw 操作逻辑 & 建议原因</div>
+      <div class="reason-box"><strong>正式账户状态（黄金窗口22:00扫描）：</strong><br><br>🟢 Risk-On模式，所有持仓健康，无达到70分阈值的新买入信号。<br><br>HSBC +7.7% 保本止损@$84.49，EWY +15.5% 锁定5%利润@$133.28。<br><br>⚠️ 港股API连接数达上限（10/10），9992.HK（泡泡玛特）分析未完成，需优化富途OpenD连接复用逻辑。<br><br>持仓整体健康，无需操作，继续持仓等待信号。</div>
+    </div>
+  <div style="text-align:center;color:var(--muted);font-size:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--border)">
+    KnotClaw Trading System · make_trade_great_again · 数据来源：KnotClaw扫描日志 & MEMORY.md
+  </div>
+</div>
+</body>
+</html>

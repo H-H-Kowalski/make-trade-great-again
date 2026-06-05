@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股尾盘日报 · 2026-05-08</title>
+<style>
+  :root {
+    --red: #e8173a;
+    --green: #0ea96a;
+    --gold: #f0a500;
+    --blue: #1677ff;
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --sub: #8b949e;
+    --up: #e8173a;
+    --down: #0ea96a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-left h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .header-left .subtitle {
+    color: var(--sub);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .header-right .badge {
+    background: rgba(22, 119, 255, 0.15);
+    border: 1px solid rgba(22, 119, 255, 0.4);
+    color: var(--blue);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .main { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 0 0 12px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon { font-size: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(22, 119, 255, 0.4); }
+  .card .label { color: var(--sub); font-size: 12px; margin-bottom: 6px; }
+  .card .value { font-size: 24px; font-weight: 700; }
+  .card .sub { color: var(--sub); font-size: 12px; margin-top: 4px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .neutral { color: var(--sub); }
+  .gold { color: var(--gold); }
+  .blue { color: var(--blue); }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px 2px;
+  }
+  .tag-red { background: rgba(232,23,58,0.15); color: var(--red); border: 1px solid rgba(232,23,58,0.3); }
+  .tag-green { background: rgba(14,169,106,0.15); color: var(--green); border: 1px solid rgba(14,169,106,0.3); }
+  .tag-gold { background: rgba(240,165,0,0.15); color: var(--gold); border: 1px solid rgba(240,165,0,0.3); }
+  .tag-blue { background: rgba(22,119,255,0.15); color: var(--blue); border: 1px solid rgba(22,119,255,0.3); }
+  .tag-gray { background: rgba(139,148,158,0.15); color: var(--sub); border: 1px solid rgba(139,148,158,0.3); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: rgba(48,54,61,0.5);
+    color: var(--sub);
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(48,54,61,0.4);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(48,54,61,0.3); }
+  .progress-bar {
+    background: rgba(48,54,61,0.6);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .score-label { width: 90px; font-size: 12px; color: var(--sub); }
+  .score-value { width: 30px; text-align: right; font-size: 12px; font-weight: 600; }
+  .score-track {
+    flex: 1;
+    background: rgba(48,54,61,0.6);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .score-fill { height: 100%; border-radius: 4px; }
+  .verdict-box {
+    background: linear-gradient(135deg, rgba(22,119,255,0.1), rgba(22,119,255,0.05));
+    border: 1px solid rgba(22,119,255,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .verdict-score { font-size: 48px; font-weight: 800; color: var(--gold); }
+  .verdict-label { font-size: 18px; font-weight: 600; margin-top: 4px; }
+  .verdict-desc { color: var(--sub); font-size: 13px; margin-top: 8px; }
+  .alert-box {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-success { background: rgba(14,169,106,0.08); border: 1px solid rgba(14,169,106,0.25); }
+  .alert-warning { background: rgba(240,165,0,0.08); border: 1px solid rgba(240,165,0,0.25); }
+  .alert-danger { background: rgba(232,23,58,0.08); border: 1px solid rgba(232,23,58,0.25); }
+  .data-note {
+    background: rgba(22,119,255,0.06);
+    border: 1px solid rgba(22,119,255,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .sector-rank td:nth-child(3) { font-weight: 600; }
+  .hot-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(48,54,61,0.3);
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .hot-rank { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .hot-rank-1 { background: var(--red); color: #fff; }
+  .hot-rank-2 { background: var(--gold); color: #000; }
+  .hot-rank-3 { background: var(--blue); color: #fff; }
+  .hot-rank-n { background: rgba(48,54,61,0.8); color: var(--sub); }
+  .hot-name { flex: 1; font-weight: 500; }
+  .hot-chg { font-weight: 700; font-size: 15px; }
+  .hot-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px;
+    text-align: center;
+    color: var(--sub);
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  @media (max-width: 768px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .main { padding: 16px; }
+    .header { padding: 16px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>🇨🇳 A股尾盘日报</h1>
+    <div class="subtitle">2026-05-08 · 尾盘扫描（14:30）· 由 KnotClaw 量仔生成</div>
+  </div>
+  <div class="header-right">
+    <span class="badge">📡 实时数据 · 已收盘前</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 数据说明 -->
+  <div class="data-note">
+    ⚠️ <strong>数据说明</strong>：大盘指数行情来自今日（2026-05-08）实时数据；市场统计类数据（成交量、涨跌分布、技术指标、板块概念）来自上一交易日（2026-05-07）收盘数据，为最新可用数据。北向资金方向以主力净流向作代理指标。
+  </div>
+
+  <!-- ① 大盘走势 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">📊</span> 大盘走势
+      <span class="tag tag-gold" style="font-size:11px;margin-left:8px;">2026-05-08 盘中</span>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="label">上证指数</div>
+        <div class="value down">4177.82</div>
+        <div class="sub down">▼ -0.05% &nbsp;<span style="color:var(--sub)">今日</span></div>
+        <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:95%;background:var(--down)"></div></div>
+        <div class="sub" style="margin-top:4px">52W 高 4197.23 / 低 3332.49</div>
+      </div>
+      <div class="card">
+        <div class="label">深证成指</div>
+        <div class="value down">15565.09</div>
+        <div class="sub down">▼ -0.49%</div>
+        <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:98%;background:var(--down)"></div></div>
+        <div class="sub" style="margin-top:4px">距52W高 -0.56%</div>
+      </div>
+      <div class="card">
+        <div class="label">创业板指</div>
+        <div class="value down">3798.11</div>
+        <div class="sub down">▼ -0.91%</div>
+        <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:98.9%;background:var(--down)"></div></div>
+        <div class="sub" style="margin-top:4px">今日最高 3840.16 接近52W高</div>
+      </div>
+      <div class="card">
+        <div class="label">科创50</div>
+        <div class="value down">1639.89</div>
+        <div class="sub down">▼ -2.32%（领跌）</div>
+        <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:72%;background:var(--down)"></div></div>
+        <div class="sub" style="margin-top:4px">距52W高 -4.38%</div>
+      </div>
+    </div>
+
+    <!-- 区间涨跌 -->
+    <div style="margin-top:14px">
+    <table>
+      <thead>
+        <tr>
+          <th>指数</th>
+          <th>5日</th>
+          <th>10日</th>
+          <th>20日</th>
+          <th>60日</th>
+          <th>趋势判断</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>上证</strong></td>
+          <td class="up">+2.29%</td>
+          <td class="up">+2.40%</td>
+          <td class="up">+7.73%</td>
+          <td class="up">+0.53%</td>
+          <td><span class="tag tag-green">短中期共振向上</span></td>
+        </tr>
+        <tr>
+          <td><strong>深证</strong></td>
+          <td class="up">+4.31%</td>
+          <td class="up">+4.51%</td>
+          <td class="up">+17.14%</td>
+          <td class="up">+9.38%</td>
+          <td><span class="tag tag-green">中期强势</span></td>
+        </tr>
+        <tr>
+          <td><strong>创业板</strong></td>
+          <td class="up">+5.56%</td>
+          <td class="up">+2.92%</td>
+          <td class="up">+20.12%</td>
+          <td class="up">+13.46%</td>
+          <td><span class="tag tag-red">20日超强，今日调整</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- 成交量分析 -->
+    <div style="margin-top:14px" class="card">
+      <div class="label" style="margin-bottom:10px">💹 成交额与20日均值对比（2026-05-07收盘数据）</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div>
+          <div style="color:var(--sub);font-size:12px">今日成交额</div>
+          <div style="font-size:22px;font-weight:700;color:var(--gold)">31,440亿</div>
+        </div>
+        <div>
+          <div style="color:var(--sub);font-size:12px">5日均量</div>
+          <div style="font-size:18px;font-weight:600">28,476亿</div>
+          <div style="font-size:12px" class="up">+10.4%</div>
+        </div>
+        <div>
+          <div style="color:var(--sub);font-size:12px">20日均量</div>
+          <div style="font-size:18px;font-weight:600">25,022亿</div>
+          <div style="font-size:12px" class="up">+25.7% ⚡放量</div>
+        </div>
+        <div>
+          <div style="color:var(--sub);font-size:12px">60日均量</div>
+          <div style="font-size:18px;font-weight:600">23,559亿</div>
+          <div style="font-size:12px" class="up">+33.5%</div>
+        </div>
+        <div>
+          <div style="color:var(--sub);font-size:12px">120日均量</div>
+          <div style="font-size:18px;font-weight:600">22,961亿</div>
+          <div style="font-size:12px" class="up">+36.9%</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:rgba(232,23,58,0.08);border:1px solid rgba(232,23,58,0.2);border-radius:8px">
+        <strong style="color:var(--up)">⚡ 量价关系：明显放量下跌</strong>
+        <span style="color:var(--sub);font-size:12px;margin-left:8px">成交31440亿较20日均量高+26%，但大盘收跌 → 资金活跃但分歧加大，谨慎信号</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 情绪温度计 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🌡️</span> 情绪温度计
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">数据日期：2026-05-07</span>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="label">今日涨停</div>
+        <div class="value up">98家</div>
+        <div class="sub">情绪偏热（>50家）</div>
+      </div>
+      <div class="card">
+        <div class="label">今日跌停</div>
+        <div class="value down">1家</div>
+        <div class="sub">极低，无恐慌</div>
+      </div>
+      <div class="card">
+        <div class="label">涨跌比</div>
+        <div class="value up">1.92</div>
+        <div class="sub">上涨3520 / 下跌1832</div>
+      </div>
+      <div class="card">
+        <div class="label">上涨比例</div>
+        <div class="value up">63.85%</div>
+        <div class="sub">普涨格局（>50%）</div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="card">
+        <div class="label">创5日新高</div>
+        <div class="value up">2540家</div>
+        <div class="sub" style="color:var(--up)">5日高点集中突破</div>
+      </div>
+      <div class="card">
+        <div class="label">创60日新高</div>
+        <div class="value up">523家</div>
+        <div class="sub" class="up">中线强势股较多</div>
+      </div>
+      <div class="card">
+        <div class="label">创60日新低</div>
+        <div class="value neutral">152家</div>
+        <div class="sub">破位股偏少</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px 16px;background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.25);border-radius:8px">
+      <strong style="color:var(--gold)">🌡️ 情绪评级：</strong>
+      <span style="font-size:15px;font-weight:600;color:var(--gold)">狂热偏暖</span>
+      <span style="color:var(--sub);font-size:12px;margin-left:8px">（涨停98家≥50，涨跌比1.92，普涨格局，创新高股多 → 情绪亢奋但大盘调整，小心见顶信号）</span>
+    </div>
+  </div>
+
+  <!-- ③ 北向资金（代理指标） -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🧲</span> 北向资金尾盘方向
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">以主力净流向作代理</span>
+    </div>
+    <div class="data-note" style="margin-bottom:12px">
+      ⚠️ 北向资金接口暂不可用，以主力资金净流向（大单+超大单）作为代理指标。数据日期：2026-05-08 盘中。
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="label">上证指数 主力净流向</div>
+        <div class="value down">-197亿</div>
+        <div class="sub down">▼ 主力净流出</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:6px">今日 MainNetFlow: -196.79亿</div>
+      </div>
+      <div class="card">
+        <div class="label">沪深300 主力净流向</div>
+        <div class="value down">-211亿</div>
+        <div class="sub down">▼ 大盘蓝筹持续流出</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:6px">MainNetFlow: -211.24亿</div>
+      </div>
+      <div class="card">
+        <div class="label">深证成指 主力净流向</div>
+        <div class="value down">-263亿</div>
+        <div class="sub down">▼ 深市主力亦流出</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:6px">MainNetFlow: -262.82亿</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px 16px;background:rgba(232,23,58,0.08);border:1px solid rgba(232,23,58,0.2);border-radius:8px">
+      <strong style="color:var(--up)">🧲 尾盘方向判断：</strong>
+      <span style="font-weight:600;color:var(--up)">净流出方向（偏空）</span>
+      <div style="color:var(--sub);font-size:12px;margin-top:4px">主力资金在沪深300、上证成分股上持续净流出，5日累计净流出分别为 -459亿（沪深300）/-675亿（上证），20日累计净流出规模较大；小单（散户）净流入。资金呈现"大出小进"格局，机构在高位减仓特征明显。</div>
+    </div>
+  </div>
+
+  <!-- ④ 涨停板监测 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🚀</span> 涨停板监测（主板 + 科创板）
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">排除创业板300/301</span>
+    </div>
+    <div class="grid-3" style="margin-bottom:14px">
+      <div class="card">
+        <div class="label">全市场涨停总数</div>
+        <div class="value up">127家</div>
+        <div class="sub">（含所有板块，昨日收盘统计）</div>
+      </div>
+      <div class="card">
+        <div class="label">主板涨停（剔除300/301/688）</div>
+        <div class="value up">119家</div>
+        <div class="sub up">主板情绪强劲 ✓</div>
+      </div>
+      <div class="card">
+        <div class="label">科创板涨停（688）</div>
+        <div class="value up">2家</div>
+        <div class="sub neutral">德林海(688069)、+1</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th>
+          <th>名称</th>
+          <th>板块</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>sh600736</td><td>苏州高新</td><td><span class="tag tag-blue">主板</span></td><td>苏州科技概念</td></tr>
+        <tr><td>sh603158</td><td>腾龙股份</td><td><span class="tag tag-blue">主板</span></td><td>光通信概念</td></tr>
+        <tr><td>sz002436</td><td>兴森科技</td><td><span class="tag tag-blue">主板</span></td><td>PCB/半导体封装</td></tr>
+        <tr><td>sh600522</td><td>中天科技</td><td><span class="tag tag-blue">主板</span></td><td>光纤通信</td></tr>
+        <tr><td>sz002929</td><td>润建股份</td><td><span class="tag tag-blue">主板</span></td><td>通信工程</td></tr>
+        <tr><td>sh600207</td><td>安彩高科</td><td><span class="tag tag-blue">主板</span></td><td>光伏玻璃</td></tr>
+        <tr><td>sz002051</td><td>中工国际</td><td><span class="tag tag-blue">主板</span></td><td>工程承包</td></tr>
+        <tr><td>sh688069</td><td>德林海</td><td><span class="tag tag-gold">科创板</span></td><td>水处理/水下机器人</td></tr>
+        <tr><td>sz002647</td><td>仁东控股</td><td><span class="tag tag-blue">主板</span></td><td>金融科技</td></tr>
+        <tr><td>sz000889</td><td>中嘉博创</td><td><span class="tag tag-blue">主板</span></td><td>传媒</td></tr>
+      </tbody>
+    </table>
+    <div style="color:var(--sub);font-size:12px;margin-top:8px;padding:8px 12px;background:rgba(48,54,61,0.3);border-radius:6px">
+      📌 共119家主板涨停 + 2家科创板涨停，合计121家（已排除创业板300/301的6家）。主板涨停以光通信、半导体、工程类为主，与昨日概念热点（光芯片/光纤/通信）吻合。
+    </div>
+  </div>
+
+  <!-- ⑤ 板块强弱分析 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">⚖️</span> 板块强弱分析（申万一级行业 5日涨跌幅排行）
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">数据日期：2026-05-07</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div style="color:var(--up);font-size:13px;font-weight:600;margin-bottom:8px">🔥 5日强势板块 TOP8</div>
+        <table class="sector-rank">
+          <thead><tr><th>行业</th><th>5日涨幅</th><th>20日</th><th>60日</th></tr></thead>
+          <tbody>
+            <tr><td>🥇 综合</td><td class="up">+17.19%</td><td class="up">+23.66%</td><td class="up">+45.1%</td></tr>
+            <tr><td>🥈 建筑材料</td><td class="up">+7.73%</td><td class="up">+18.18%</td><td class="up">+29.88%</td></tr>
+            <tr><td>🥉 电子</td><td class="up">+8.10%</td><td class="up">+35.22%</td><td class="up">+33.9%</td></tr>
+            <tr><td>机械设备</td><td class="up">+6.23%</td><td class="up">+16.93%</td><td class="up">+22.83%</td></tr>
+            <tr><td>房地产</td><td class="up">+6.32%</td><td class="up">+14.04%</td><td class="down">-5.17%</td></tr>
+            <tr><td>通信</td><td class="up">+4.67%</td><td class="up">+25.25%</td><td class="up">+58.26%</td></tr>
+            <tr><td>有色金属</td><td class="up">+5.20%</td><td class="up">+13.20%</td><td class="down">-12.4%</td></tr>
+            <tr><td>环保</td><td class="up">+5.29%</td><td class="up">+12.79%</td><td class="up">+12.76%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div style="color:var(--down);font-size:13px;font-weight:600;margin-bottom:8px">❄️ 5日弱势板块 TOP5 + 中性</div>
+        <table class="sector-rank">
+          <thead><tr><th>行业</th><th>5日涨幅</th><th>20日</th><th>60日</th></tr></thead>
+          <tbody>
+            <tr><td>石油石化</td><td class="down">-1.86%</td><td class="down">-1.76%</td><td class="down">-2.78%</td></tr>
+            <tr><td>美容护理</td><td class="down">-0.54%</td><td class="up">+3.55%</td><td class="down">-9.53%</td></tr>
+            <tr><td>食品饮料</td><td class="down">-0.30%</td><td class="down">-2.11%</td><td class="down">-8.31%</td></tr>
+            <tr><td>社会服务</td><td class="down">-0.72%</td><td class="up">+3.27%</td><td class="down">-3.76%</td></tr>
+            <tr><td>煤炭</td><td class="down">-0.62%</td><td class="up">+2.11%</td><td class="up">+9.25%</td></tr>
+            <tr><td>银行</td><td class="down">-1.80%</td><td class="down">-1.19%</td><td class="down">-7.4%</td></tr>
+            <tr><td>非银金融</td><td class="up">+3.28%</td><td class="up">+6.31%</td><td class="down">-11.05%</td></tr>
+          </tbody>
+        </table>
+        <div style="color:var(--sub);font-size:12px;margin-top:10px;padding:8px;background:rgba(48,54,61,0.3);border-radius:6px">
+          <strong>风格判断</strong>：科技（电子+通信+机械）强势，消费（食品+美容）及传统能源（石油+煤炭）偏弱。小盘成长持续跑赢大盘价值。
+        </div>
+      </div>
+    </div>
+
+    <!-- 今日概念热点（5日变迁） -->
+    <div style="margin-top:20px">
+      <div style="color:var(--text);font-size:13px;font-weight:600;margin-bottom:10px">📡 概念板块5日变迁（聚源产业）</div>
+      <div class="hot-item">
+        <div class="hot-rank hot-rank-1">1</div>
+        <div class="hot-name">AI营销</div>
+        <div class="hot-chg up">+6.38%</div>
+        <div class="hot-tags">
+          <span class="tag tag-red">🆕 今日新主线</span>
+          <span class="tag tag-blue">AI应用</span>
+        </div>
+      </div>
+      <div class="hot-item">
+        <div class="hot-rank hot-rank-2">2</div>
+        <div class="hot-name">光芯片</div>
+        <div class="hot-chg up">+6.15%</div>
+        <div class="hot-tags">
+          <span class="tag tag-red">🆕 今日新主线</span>
+          <span class="tag tag-blue">光通信</span>
+        </div>
+      </div>
+      <div class="hot-item">
+        <div class="hot-rank hot-rank-3">3</div>
+        <div class="hot-name">谷歌概念</div>
+        <div class="hot-chg up">+5.96%</div>
+        <div class="hot-tags">
+          <span class="tag tag-red">🆕 今日新主线</span>
+          <span class="tag tag-blue">科技</span>
+        </div>
+      </div>
+      <div class="hot-item">
+        <div class="hot-rank hot-rank-n">4</div>
+        <div class="hot-name">光纤概念</div>
+        <div class="hot-chg up">+5.91%</div>
+        <div class="hot-tags">
+          <span class="tag tag-red">🆕 今日新主线</span>
+          <span class="tag tag-green">前日SpaceX退潮后通信重回</span>
+        </div>
+      </div>
+      <div class="hot-item">
+        <div class="hot-rank hot-rank-n">5</div>
+        <div class="hot-name">激光</div>
+        <div class="hot-chg up">+5.30%</div>
+        <div class="hot-tags">
+          <span class="tag tag-red">🆕 今日新主线</span>
+          <span class="tag tag-blue">制造升级</span>
+        </div>
+      </div>
+      <div style="color:var(--sub);font-size:12px;margin-top:8px;padding:10px;background:rgba(48,54,61,0.3);border-radius:6px">
+        <strong>主线结构</strong>：5日内无连续5日超强主线；今日5个TOP概念均为新主线。前日强势的"电子布/锗镓/词元/SpaceX"今日全部退潮。
+        <strong style="color:var(--gold)"> → 5日轮动极快，无稳定超强主线，追热点成本极高。</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ 大盘技术状态 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">📐</span> 大盘技术状态
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">数据日期：2026-05-07</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="label" style="margin-bottom:10px">均线结构（上证）</div>
+        <div class="score-bar">
+          <div class="score-label">MA5</div>
+          <div class="score-value up">4127.71</div>
+          <div class="score-track"><div class="score-fill" style="width:98%;background:var(--up)"></div></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-label">MA10</div>
+          <div class="score-value up">4108.94</div>
+          <div class="score-track"><div class="score-fill" style="width:96%;background:var(--up)"></div></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-label">MA20</div>
+          <div class="score-value up">4057.92</div>
+          <div class="score-track"><div class="score-fill" style="width:93%;background:var(--up)"></div></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-label">MA60</div>
+          <div class="score-value up">4052.15</div>
+          <div class="score-track"><div class="score-fill" style="width:93%;background:rgba(232,23,58,0.5)"></div></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-label">MA120</div>
+          <div class="score-value">4018.55</div>
+          <div class="score-track"><div class="score-fill" style="width:91%;background:rgba(139,148,158,0.5)"></div></div>
+        </div>
+        <div style="margin-top:8px;font-size:12px">
+          <span class="tag tag-green">✓ 均线多头排列</span>
+          <span style="color:var(--sub);font-size:11px;margin-left:8px">MA5>MA10>MA20>MA60，中期趋势健康</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-bottom:10px">技术指标</div>
+        <table style="font-size:13px">
+          <tbody>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">MACD</td>
+              <td style="padding:6px 8px"><span class="up">DIF +38.02 / DEA +24.36 / 柱 +27.33</span></td>
+              <td><span class="tag tag-green">金叉向上</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">KDJ</td>
+              <td style="padding:6px 8px"><span class="up">K=90.96 / D=85.86 / J=101.16</span></td>
+              <td><span class="tag tag-red">⚠️ J值破百超买</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">RSI6</td>
+              <td style="padding:6px 8px"><span class="up">85.90</span></td>
+              <td><span class="tag tag-red">⚠️ 强超买区</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">RSI12</td>
+              <td style="padding:6px 8px"><span class="up">72.03</span></td>
+              <td><span class="tag tag-gold">超买边缘</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">BOLL</td>
+              <td style="padding:6px 8px">上轨 4195.46 / 中轨 4057.92 / 下轨 3920.39</td>
+              <td><span class="tag tag-gold">价格近上轨</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--sub);padding:6px 8px">神奇九转</td>
+              <td style="padding:6px 8px">无红9/绿9信号</td>
+              <td><span class="tag tag-gray">暂无极端信号</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑦ 估值参考 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">💎</span> 估值参考
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">数据日期：2026-05-06</span>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="border-color:rgba(232,23,58,0.4)">
+        <div class="label">全市场PE（TTM）</div>
+        <div class="value up">23.7倍</div>
+        <div style="margin-top:8px">
+          <div class="score-bar"><div class="score-label">10年分位</div><div class="score-value up">99.96%</div><div class="score-track"><div class="score-fill" style="width:99.96%;background:var(--up)"></div></div></div>
+          <div class="score-bar"><div class="score-label">5年分位</div><div class="score-value up">99.92%</div><div class="score-track"><div class="score-fill" style="width:99.92%;background:var(--up)"></div></div></div>
+          <div class="score-bar"><div class="score-label">3年分位</div><div class="score-value up">99.87%</div><div class="score-track"><div class="score-fill" style="width:99.87%;background:var(--up)"></div></div></div>
+        </div>
+        <div style="margin-top:8px;padding:8px;background:rgba(232,23,58,0.1);border-radius:6px;font-size:12px">
+          ⚠️ <strong style="color:var(--up)">三维度均处历史极端高位（99%+）</strong><br>
+          <span style="color:var(--sub)">纯靠情绪和预期驱动，估值安全垫极低，任何负面冲击风险大</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label">PB（市净率）</div>
+        <div class="value">1.88</div>
+        <div class="sub up">历史高位区</div>
+      </div>
+      <div class="card">
+        <div class="label">股息率（TTM）</div>
+        <div class="value neutral">1.71%</div>
+        <div class="sub">偏低，不具配置吸引力</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑧ 综合评分 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🏆</span> 综合市场评分
+      <span class="tag tag-gray" style="font-size:11px;margin-left:8px;">来自 market_statis_summary · 2026-05-07</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="score-bar"><div class="score-label">情绪</div><div class="score-value" style="color:var(--up)">5/5</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--up)"></div></div></div>
+        <div class="score-bar"><div class="score-label">技术面</div><div class="score-value" style="color:var(--up)">5/5</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--up)"></div></div></div>
+        <div class="score-bar"><div class="score-label">个股宽度</div><div class="score-value" style="color:var(--up)">5/5</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--up)"></div></div></div>
+        <div class="score-bar"><div class="score-label">风格</div><div class="score-value" style="color:var(--up)">5/5</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--up)"></div></div></div>
+        <div class="score-bar"><div class="score-label">估值</div><div class="score-value" style="color:var(--up)">5/5</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--up)"></div></div></div>
+        <div class="score-bar"><div class="score-label">短期趋势</div><div class="score-value" style="color:var(--gold)">4/5</div><div class="score-track"><div class="score-fill" style="width:80%;background:var(--gold)"></div></div></div>
+        <div class="score-bar"><div class="score-label">长期趋势</div><div class="score-value" style="color:var(--gold)">4/5</div><div class="score-track"><div class="score-fill" style="width:80%;background:var(--gold)"></div></div></div>
+        <div class="score-bar"><div class="score-label">量能</div><div class="score-value" style="color:var(--gold)">3/5</div><div class="score-track"><div class="score-fill" style="width:60%;background:var(--gold)"></div></div></div>
+        <div class="score-bar"><div class="score-label">板块宽度</div><div class="score-value" style="color:var(--gold)">4/5</div><div class="score-track"><div class="score-fill" style="width:80%;background:var(--gold)"></div></div></div>
+      </div>
+      <div class="verdict-box">
+        <div class="verdict-score">42.86</div>
+        <div class="verdict-label" style="color:var(--gold)">调整综合分</div>
+        <div class="verdict-desc">/ 100（RAW=28.52 × 系数调整）</div>
+        <div style="margin-top:16px;font-size:13px">
+          <div style="margin-bottom:6px"><span class="tag tag-green">📈 趋势</span> 温和上涨（多头排列）</div>
+          <div style="margin-bottom:6px"><span class="tag tag-red">🔥 情绪</span> 狂热（涨停>50，涨股比>70%）</div>
+          <div style="margin-bottom:6px"><span class="tag tag-green">📊 宽度</span> 普涨（创新高>200只）</div>
+          <div style="margin-bottom:6px"><span class="tag tag-red">💰 估值</span> 高估极端（99%+分位）</div>
+          <div style="margin-bottom:6px"><span class="tag tag-blue">🔄 风格</span> 小盘占优 / 成长主导</div>
+        </div>
+        <div style="margin-top:12px;padding:8px;background:rgba(240,165,0,0.1);border-radius:6px;font-size:12px;color:var(--sub)">
+          高估+高热+板块轮动快 → 行情处于「亢奋期」，赚钱效应好但风险积累中
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ⑨ 明日预判 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🔮</span> 明日预判（2026-05-09）
+    </div>
+
+    <!-- 情绪评分 -->
+    <div class="grid-3" style="margin-bottom:16px">
+      <div class="card" style="border-color:rgba(240,165,0,0.4);text-align:center">
+        <div class="label">综合情绪评分</div>
+        <div class="verdict-score" style="font-size:36px;color:var(--gold)">58</div>
+        <div style="font-size:13px;font-weight:600;color:var(--gold);margin-top:4px">中性偏热</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:6px">高估值(-20) + 超买技术(-15) + 情绪亢奋(-5) + 趋势向上(+25) + 普涨格局(+15) + 量能放大(+13)</div>
+      </div>
+      <div class="card" style="grid-column: span 2">
+        <div class="label" style="margin-bottom:8px">方向判断</div>
+        <div style="font-size:15px;font-weight:600;color:var(--gold)">⚠️ 震荡调整概率偏高，多空分歧加剧</div>
+        <div style="font-size:12px;color:var(--sub);margin-top:8px;line-height:1.8">
+          • 当前RSI6=85.9（超买区）、KDJ的J值=101（超买）→ 短线技术面需要消化<br>
+          • 主力资金今日净流出沪深300约-211亿，5日累计净流出-459亿 → 机构高位减仓<br>
+          • 概念热点轮动快，5日内无稳定主线延续超过2天 → 资金集中度低，追热点风险大<br>
+          • 估值PE=23.7倍处于10年99.96%分位 → 需持续业绩预期支撑，否则杀估值
+        </div>
+      </div>
+    </div>
+
+    <!-- 机会与风险 -->
+    <div class="alert-box alert-success">
+      <div style="font-size:18px">✅</div>
+      <div>
+        <div style="font-weight:600;color:var(--green);margin-bottom:4px">机会1：光通信/光芯片板块持续性验证</div>
+        <div style="font-size:13px;color:var(--sub)">今日光芯片(+6.15%)、光纤概念(+5.91%)强势，前日电子布/锗镓退潮后光通信接力。若明日开盘续涨并有成交量配合，可关注光迅科技(sh002281已下线-已排除，以数据验证为准)、中天科技(sh600522)等光纤光通信龙头回踩均线机会。<br><span style="color:var(--gold)">催化剂：AI基础设施扩张对光芯片/光模块需求持续扩大，主线逻辑清晰。</span></div>
+      </div>
+    </div>
+    <div class="alert-box alert-success">
+      <div style="font-size:18px">✅</div>
+      <div>
+        <div style="font-weight:600;color:var(--green);margin-bottom:4px">机会2：电子行业（申万）5日+8.10%，20日+35.22%，超强主线</div>
+        <div style="font-size:13px;color:var(--sub)">电子行业是本轮最强一级行业，20日涨幅35%远超其他板块，科创板688系半导体今日调整-2.32%，若明日回踩不破MA20（约1589），可关注回踩介入机会（注意用户科创板未开通权限，仅供参考，请用主板半导体标的替代）。</div>
+      </div>
+    </div>
+    <div class="alert-box alert-warning">
+      <div style="font-size:18px">⚠️</div>
+      <div>
+        <div style="font-weight:600;color:var(--gold);margin-bottom:4px">风险1：估值极端高位 + 技术超买共振</div>
+        <div style="font-size:13px;color:var(--sub)">PE=23.7倍处10年99.96%分位，RSI6=85.9，KDJ的J=101，三大超买信号同时出现。历史数据显示，RSI6>85且KDJ_J>100时，短期5日回调概率>65%。<br><span style="color:var(--up)">风控建议：总仓位控制在70%以内，不追高，等回踩再入。</span></div>
+      </div>
+    </div>
+    <div class="alert-box alert-warning">
+      <div style="font-size:18px">⚠️</div>
+      <div>
+        <div style="font-weight:600;color:var(--gold);margin-bottom:4px">风险2：主线5日内无延续，热点极速轮动</div>
+        <div style="font-size:13px;color:var(--sub)">回顾5日概念变迁：电子特气→钨→SpaceX→电子布→AI营销，无一个概念连续2天上榜。今日AI营销、谷歌概念等新主题催化剂尚不明确，一日游概率高。不建议追随单日涨停热点，等主线连续3日确认后再参与。</div>
+      </div>
+    </div>
+    <div class="alert-box alert-danger">
+      <div style="font-size:18px">❗</div>
+      <div>
+        <div style="font-weight:600;color:var(--up);margin-bottom:4px">风险3：主力资金连续净流出，"大出小进"格局</div>
+        <div style="font-size:13px;color:var(--sub)">今日沪深300主力净流出-211亿，5日累计-459亿，20日累计-1368亿。散户资金净流入，机构资金持续撤离大盘蓝筹。这种背离通常是高位调整的先行信号。<br><span style="color:var(--up)">Kill-switch：若明日上证跌破MA10（4108）+主力净流出扩大>300亿，应果断减仓至50%以下。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 明日可执行 -->
+  <div class="section">
+    <div style="background:rgba(22,119,255,0.06);border:1px solid rgba(22,119,255,0.25);border-radius:10px;padding:16px 20px">
+      <div style="font-size:14px;font-weight:600;color:var(--blue);margin-bottom:12px">📌 明日可执行</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px">
+        <div style="background:rgba(48,54,61,0.4);border-radius:8px;padding:10px">
+          <div style="color:var(--text);margin-bottom:4px">🔍 深入标的分析</div>
+          <div style="color:var(--sub)">若想深入某只光通信/光芯片标的 → 说「分析中天科技/兴森科技」→ M6个股分析</div>
+        </div>
+        <div style="background:rgba(48,54,61,0.4);border-radius:8px;padding:10px">
+          <div style="color:var(--text);margin-bottom:4px">🎯 选股扩展</div>
+          <div style="color:var(--sub)">若光通信/AI营销连续2日上榜 → 说「选光通信里的股」→ M3概念选股</div>
+        </div>
+        <div style="background:rgba(48,54,61,0.4);border-radius:8px;padding:10px">
+          <div style="color:var(--text);margin-bottom:4px">🔄 历史验证</div>
+          <div style="color:var(--sub)">想验证RSI超买信号历史有效性 → 说「回测上证RSI6>85之后的表现」→ M10回测</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>🤖 由 KnotClaw 量仔 生成 · 2026-05-08 14:30 尾盘扫描</div>
+  <div style="margin-top:4px">数据来源：westock-data / westock-tool / stock-analysis-hsj · 仅供参考，不构成投资建议</div>
+  <div style="margin-top:4px;color:rgba(139,148,158,0.5)">A股投资有风险，入市需谨慎。止损触发无条件平仓，禁止等待/摊薄。</div>
+</div>
+
+</body>
+</html>

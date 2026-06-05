@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KnotClaw 尾盘日报 2026-05-21</title>
+<style>
+  :root {
+    --bg: #0d1117; --bg2: #161b22; --bg3: #21262d;
+    --border: #30363d; --text: #c9d1d9; --text2: #8b949e;
+    --green: #3fb950; --red: #f85149; --yellow: #d29922;
+    --blue: #58a6ff; --purple: #bc8cff; --orange: #ffa657;
+    --green-bg: rgba(63,185,80,.12); --red-bg: rgba(248,81,73,.12);
+    --yellow-bg: rgba(210,153,34,.12); --blue-bg: rgba(88,166,255,.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; padding: 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #1a3a5c 0%, #0d1b2a 100%); border: 1px solid var(--border); border-radius: 12px; padding: 24px 32px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .header .meta { color: var(--text2); font-size: 13px; }
+  .header .meta span { margin-right: 16px; }
+  .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .section-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background: var(--blue); border-radius: 2px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .tag-yellow { background: var(--yellow-bg); color: var(--yellow); }
+  .tag-blue { background: var(--blue-bg); color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg3); color: var(--text2); font-weight: 600; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid rgba(48,54,61,.5); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.03); }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .neu { color: var(--text2); }
+  .alert { background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.3); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .warn { background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.3); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .info { background: rgba(88,166,255,.08); border: 1px solid rgba(88,166,255,.3); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .ok { background: rgba(63,185,80,.08); border: 1px solid rgba(63,185,80,.3); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .card h3 { font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .card .val { font-size: 22px; font-weight: 700; color: #fff; }
+  .card .sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+  .verdict-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+  .v-buy { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+  .v-hold { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow); }
+  .v-avoid { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+  .v-watch { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  .footer { text-align: center; color: var(--text2); font-size: 12px; padding: 20px 0; }
+  .hk-section { border-left: 3px solid var(--purple); }
+  .cn-section { border-left: 3px solid var(--blue); }
+  .progress-bar { background: var(--bg3); border-radius: 4px; height: 6px; margin-top: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; }
+  .seven-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(48,54,61,.4); }
+  .seven-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- 页眉 -->
+<div class="header">
+  <h1>📊 KnotClaw 尾盘日报</h1>
+  <div class="meta">
+    <span>📅 2026年5月21日 周四</span>
+    <span>🕞 生成时间：14:32 北京时间</span>
+    <span>🔄 尾盘快照</span>
+    <span>✅ 正常交易日</span>
+  </div>
+</div>
+
+<!-- ====== A股部分 ====== -->
+<div class="section cn-section">
+  <div class="section-title">🇨🇳 A股尾盘扫描（14:30）</div>
+
+  <!-- 指数表现 -->
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr 1fr; margin-bottom:14px;">
+    <div class="card">
+      <h3>上证指数</h3>
+      <div class="val neg">4,095.33</div>
+      <div class="sub neg">▼ -66.85 (-1.61%)</div>
+      <div class="sub neu">年内 +3.25% | 52W高 4258.86</div>
+    </div>
+    <div class="card">
+      <h3>深证成指</h3>
+      <div class="val neg">15,335.54</div>
+      <div class="sub neg">▼ -234.44 (-1.51%)</div>
+      <div class="sub neu">年内 +13.48% | 5日 -2.52%</div>
+    </div>
+    <div class="card">
+      <h3>创业板指</h3>
+      <div class="val neg">3,858.11</div>
+      <div class="sub neg">▼ -63.68 (-1.62%)</div>
+      <div class="sub neu">年内 +20.59% | 5日 -2.24%</div>
+    </div>
+    <div class="card">
+      <h3>科创50</h3>
+      <div class="val neg">1,782.53</div>
+      <div class="sub neg">▼ -49.49 (-2.70%)</div>
+      <div class="sub neu">年内 +32.83% | 5日 +3.50%</div>
+    </div>
+  </div>
+
+  <!-- 成交量分析 -->
+  <table>
+    <thead><tr><th>指标</th><th>数值</th><th>解读</th></tr></thead>
+    <tbody>
+      <tr><td>两市今日合计成交额</td><td class="neu"><strong>30,016 亿</strong></td><td>上证13,745亿 + 深证16,271亿</td></tr>
+      <tr><td>20日均值</td><td class="neu"><strong>29,166 亿</strong></td><td>前20个交易日均值</td></tr>
+      <tr><td>成交额比率</td><td class="pos"><strong>102.9%</strong></td><td>略高于均值，量能温和放量</td></tr>
+      <tr><td>全市场涨跌</td><td class="neg">上涨 739 / 下跌 4179</td><td>跌多涨少，市场整体承压</td></tr>
+      <tr><td>涨停数（主板+科创）</td><td class="pos">36只（全市场含创业板）</td><td>其中主板约18只，科创板约4只</td></tr>
+      <tr><td>跌停数</td><td class="neg">16只</td><td>跌停不多，非恐慌性杀跌</td></tr>
+      <tr><td>跌幅>7%个股</td><td class="neg">212只（占4.28%）</td><td>尾盘杀跌情绪明显</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn" style="margin-top:12px;">
+    ⚠️ <strong>量能判断</strong>：两市30,016亿微高于20日均值29,166亿（+2.9%），但三大指数均跌逾1.5%，尾盘有加速下行迹象（财联社14:23报道"沪指跌逾1%，下跌个股近4300只"），属于"放量下跌"信号，情绪偏悲观。
+  </div>
+</div>
+
+<!-- 北向资金 -->
+<div class="section cn-section">
+  <div class="section-title">🌊 北向资金尾盘方向</div>
+  <div class="info">
+    📊 <strong>资讯面信号</strong>：新华社/华尔街见闻14:06报道「外资4月净流入A股约2000亿元，创今年1月以来新高」，显示月度外资整体偏多。但今日午后三大指数集体翻绿（14:14新浪财经确认），说明北向资金今日短期偏弱、尾盘方向趋向净流出。<br>
+    <strong>综合判断</strong>：北向资金今日尾盘方向 <span class="neg">偏净流出</span>，但外资中期趋势仍向好（4月净流入2000亿印证中期看多）。今日调整属高位获利兑现，而非趋势逆转。
+  </div>
+</div>
+
+<!-- 板块强弱 -->
+<div class="section cn-section">
+  <div class="section-title">📊 板块5日涨跌幅排行（申万一级）</div>
+  <table>
+    <thead><tr><th>排名</th><th>行业</th><th>5日涨跌%</th><th>20日%</th><th>60日%</th><th>年内趋势</th></tr></thead>
+    <tbody>
+      <tr><td>🥇</td><td>电子</td><td class="pos">+2.38%</td><td class="pos">+27.24%</td><td class="pos">+36.33%</td><td><span class="tag tag-green">强势主线</span></td></tr>
+      <tr><td>🥈</td><td>煤炭</td><td class="pos">+0.36%</td><td class="pos">+1.51%</td><td class="pos">+4.74%</td><td><span class="tag tag-blue">防御</span></td></tr>
+      <tr><td>🥉</td><td>机械设备</td><td class="pos">+0.32%</td><td class="pos">+10.80%</td><td class="pos">+10.51%</td><td><span class="tag tag-green">次强</span></td></tr>
+      <tr><td>4</td><td>家用电器</td><td class="neg">-0.37%</td><td class="pos">+4.86%</td><td class="neg">-0.92%</td><td><span class="tag tag-yellow">中性</span></td></tr>
+      <tr><td>5</td><td>通信</td><td class="neg">-1.92%</td><td class="pos">+13.25%</td><td class="pos">+46.27%</td><td><span class="tag tag-yellow">高位震荡</span></td></tr>
+      <tr><td>6</td><td>电力设备</td><td class="neg">-2.22%</td><td class="pos">+3.14%</td><td class="pos">+9.66%</td><td><span class="tag tag-yellow">震荡</span></td></tr>
+      <tr><td>—</td><td>计算机</td><td class="neg">-3.20%</td><td class="pos">+2.07%</td><td class="neg">-5.07%</td><td><span class="tag tag-yellow">弱势</span></td></tr>
+      <tr><td>—</td><td>医药生物</td><td class="neg">-4.63%</td><td class="neg">-4.99%</td><td class="neg">-7.79%</td><td><span class="tag tag-red">弱势</span></td></tr>
+      <tr><td>—</td><td>国防军工</td><td class="neg">-7.19%</td><td class="pos">+0.81%</td><td class="neg">-3.47%</td><td><span class="tag tag-red">本周最弱</span></td></tr>
+      <tr><td>—</td><td>有色金属</td><td class="neg">-9.38%</td><td class="neg">-6.75%</td><td class="neg">-9.70%</td><td><span class="tag tag-red">领跌</span></td></tr>
+    </tbody>
+  </table>
+  <div class="info" style="margin-top:10px;">
+    💡 <strong>强弱分析</strong>：电子（+2.38%）一枝独秀，本周连续强于大盘；机械设备次之。国防军工（-7.19%）、有色金属（-9.38%）领跌，金属+周期股遭遇大幅退潮。通信板块虽5日-1.92%但20日仍+13.25%，中期上升通道未破坏。今日市场整体回调特征为：<strong>强者（电子/机械）抗跌，弱者（军工/有色/医药）杀跌</strong>，结构分化严重。
+  </div>
+</div>
+
+<!-- 观察池扫描 -->
+<div class="section cn-section">
+  <div class="section-title">🔍 固定观察池尾盘扫描</div>
+  <table>
+    <thead>
+      <tr>
+        <th>代码</th><th>名称</th><th>现价</th><th>涨跌%</th><th>5日%</th>
+        <th>MA5/MA20</th><th>RSI6</th><th>MACD</th><th>主力净流(亿)</th><th>综合评分</th><th>信号</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>sh601100</td><td><strong>恒立液压</strong>🔒</td>
+        <td class="pos">114.83</td><td class="pos">+1.95%</td><td class="pos">+5.37%</td>
+        <td>MA5=113.88 / MA20=107.91</td><td class="pos">64.67</td><td class="pos">+1.048（金叉）</td>
+        <td class="pos">+0.40亿</td><td><span class="verdict-badge v-hold">75.58 🟡</span></td>
+        <td><span class="tag tag-green">持仓跟踪</span></td>
+      </tr>
+      <tr>
+        <td>sh603986</td><td><strong>兆易创新</strong>🔒</td>
+        <td class="neg">434.40</td><td class="neg">-2.39%</td><td class="pos">+22.13%</td>
+        <td>MA5=411.86 / MA20=349.01</td><td class="pos">79.13</td><td class="pos">+18.94（多）</td>
+        <td class="neg">-20.14亿</td><td><span class="verdict-badge v-hold">83.91 🟡</span></td>
+        <td><span class="tag tag-yellow">⚠️主力巨量出逃</span></td>
+      </tr>
+      <tr>
+        <td>sz000988</td><td><strong>华工科技</strong></td>
+        <td class="neg">154.73</td><td class="neg">-5.32%</td><td class="pos">+12.62%</td>
+        <td>MA5=151.58 / MA20=133.38</td><td class="neg">63.90</td><td class="pos">+4.720（多）</td>
+        <td class="neg">-17.60亿</td><td><span class="verdict-badge v-hold">76.45 🟡</span></td>
+        <td><span class="tag tag-red">❌ 主力净流出-17.6亿</span></td>
+      </tr>
+      <tr>
+        <td>sz002281</td><td><strong>光迅科技</strong></td>
+        <td class="neg">212.76</td><td class="neg">-10.00%（跌停）</td><td class="pos">+4.40%</td>
+        <td>MA5=217.29 / MA20=171.96</td><td class="neg">59.89</td><td class="pos">+7.579（多）</td>
+        <td class="neg">-32.67亿</td><td><span class="verdict-badge v-hold">75.79 🟡</span></td>
+        <td><span class="tag tag-red">🚨 跌停+主力出逃-32.7亿</span></td>
+      </tr>
+      <tr>
+        <td>sh600487</td><td><strong>亨通光电</strong></td>
+        <td class="neg">70.18</td><td class="neg">-7.39%</td><td class="neg">-5.26%</td>
+        <td>MA5=72.59 / MA20=71.25</td><td class="neg">41.27</td><td class="neg">-1.584（死叉）</td>
+        <td class="neg">-16.53亿</td><td><span class="verdict-badge v-watch">74.12 🔵</span></td>
+        <td><span class="tag tag-red">❌ MACD死叉+净流出</span></td>
+      </tr>
+      <tr>
+        <td>sz002130</td><td><strong>沃尔核材</strong></td>
+        <td class="neg">20.58</td><td class="neg">-4.01%</td><td class="neg">-9.85%</td>
+        <td>MA5=21.63 / MA20=23.35</td><td class="neg">14.41</td><td class="neg">-0.505（死叉）</td>
+        <td class="neg">-1.68亿</td><td><span class="verdict-badge v-watch">71.00 🔵</span></td>
+        <td><span class="tag tag-red">❌ RSI超卖+趋势向下</span></td>
+      </tr>
+      <tr>
+        <td>sz002851</td><td><strong>麦格米特</strong></td>
+        <td class="neg">117.10</td><td class="neg">-4.49%</td><td class="neg">-11.94%</td>
+        <td>MA5=123.86 / MA20=119.12</td><td class="neg">35.13</td><td class="neg">-0.991（死叉）</td>
+        <td class="neg">-1.76亿</td><td><span class="verdict-badge v-watch">65.97 🟡</span></td>
+        <td><span class="tag tag-yellow">⚠️ MACD死叉，价格在MA5/MA20下</span></td>
+      </tr>
+      <tr>
+        <td>sz002837</td><td><strong>英维克</strong></td>
+        <td class="neg">101.44</td><td class="neg">-6.43%</td><td class="neg">-0.67%</td>
+        <td>MA5=102.97 / MA20=100.76</td><td class="neg">47.29</td><td class="pos">+0.591（多）</td>
+        <td class="neg">-8.61亿</td><td><span class="verdict-badge v-hold">76.61 🟡</span></td>
+        <td><span class="tag tag-yellow">⚠️ 价格在MA5下，尾盘杀跌</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert" style="margin-top:12px;">
+    🚨 <strong>观察池重要信号（光迅科技）</strong><br>
+    <strong>sz002281 光迅科技</strong>：今日<strong>跌停(-10%，收盘价212.76)</strong>，主力净流出<strong>-32.67亿</strong>（超大单净流出-32.00亿），属于今日观察池最严重信号。若您有持仓，需立即评估是否触发止损。<br>
+    跌停原因推测：光迅科技本月累计大涨（5日+4.4%，20日+77%，年内+204%），今日很可能是大资金获利出逃引发的跌停，而非基本面利空。但技术面已受损，无进场条件。
+  </div>
+
+  <div class="warn" style="margin-top:8px;">
+    ⚠️ <strong>观察池扫描结论</strong>：今日观察池8只标的<strong>无一满足三条件</strong>（七派≥4票 + 进场信号 + 主力净流入），一律静默。<br>
+    - 恒立液压（+1.95%）：持仓标的，主力净流入+0.40亿，持仓继续跟踪<br>
+    - 兆易创新（-2.39%）：持仓标的，主力今日净流出-20.14亿仍在扩大，严守止损¥401<br>
+    - 其余6只：均无买入条件，静默等待
+  </div>
+</div>
+
+<!-- 持仓止损检查 -->
+<div class="section cn-section">
+  <div class="section-title">🛡️ A股持仓止损线检查</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>尾盘价</th><th>涨跌%</th><th>止损线</th><th>距止损</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>sh601100</td><td>恒立液压</td><td class="pos">114.83</td><td class="pos">+1.95%</td>
+        <td>¥108</td><td class="pos">+6.3%（+¥6.83）</td>
+        <td><span class="tag tag-green">✅ 安全</span></td>
+      </tr>
+      <tr>
+        <td>sh603986</td><td>兆易创新</td><td class="neg">434.40</td><td class="neg">-2.39%</td>
+        <td>¥401</td><td class="pos">+8.3%（+¥33.40）</td>
+        <td><span class="tag tag-yellow">⚠️ 关注主力流出</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ok" style="margin-top:10px;">
+    ✅ 两只持仓标的均未触发止损线。恒立液压今日+1.95%，表现优于大盘（大盘-1.61%）。<br>
+    ⚠️ 兆易创新今日尾盘主力净流出已扩大至 <strong>-20.14亿</strong>（上午-11.39亿 → 尾盘-20.14亿），建议密切关注明日开盘是否延续出逃。止损¥401严守不动。
+  </div>
+</div>
+
+<!-- 明日预判 -->
+<div class="section cn-section">
+  <div class="section-title">🔮 明日预判（2026-05-22 周五）</div>
+  <table>
+    <thead><tr><th>维度</th><th>评分</th><th>判断</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>量能</td><td class="neu">50/100</td><td class="neu">中性</td><td>今日30,016亿≈均值，放量下跌，明日需观察是否缩量企稳</td></tr>
+      <tr><td>技术面</td><td class="neg">38/100</td><td class="neg">偏弱</td><td>沪指跌破4100支撑，深成指/创业板均跌逾1.5%，短期均线压制</td></tr>
+      <tr><td>情绪面</td><td class="neg">35/100</td><td class="neg">偏悲</td><td>下跌个股4179只，跌>5%个股占14.5%，恐慌情绪升温</td></tr>
+      <tr><td>资金面</td><td class="neg">40/100</td><td class="neg">偏弱</td><td>主力净流出扩大，光通信板块巨量出逃（华工/光迅/亨通均大跌）</td></tr>
+      <tr><td>政策面</td><td class="pos">65/100</td><td class="pos">支撑</td><td>外资4月净流入2000亿新高，政策托底预期不变</td></tr>
+      <tr><td>板块轮动</td><td class="neu">45/100</td><td class="neu">中性</td><td>电子板块相对强势但已开始分化，缺乏新热点接力</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="margin-top:12px; background: rgba(248,81,73,.06); border-color: rgba(248,81,73,.3);">
+    <h3 style="color: var(--red);">🔴 明日预判结论</h3>
+    <div style="margin-top:8px; font-size:15px; color:#fff; font-weight:600;">
+      情绪评分：42/100 &nbsp;|&nbsp; 方向：<span class="neg">偏空，明日大概率延续弱势</span>
+    </div>
+    <div style="margin-top:8px; color: var(--text2);">
+      今日为本轮反弹后首次放量大跌，沪指跌破4100，技术面出现短期破位信号。电子板块虽相对抗跌，但光通信细分（华工/光迅/亨通）今日集体大跌，说明前期最强的主线也开始松动。明日重点关注：<br>
+      1. 沪指能否守住 <strong>4050~4080</strong> 支撑区<br>
+      2. 成交额是否萎缩（缩量止跌为反弹信号，放量继续下行为破位信号）<br>
+      3. 电子板块是否出现承接盘
+    </div>
+    <div style="margin-top:8px; color: var(--yellow); font-size:13px;">
+      📌 操作策略：观望为主，现有仓位严守止损，不主动追涨，等待量能萎缩后低吸信号
+    </div>
+  </div>
+</div>
+
+<!-- ====== 港股部分 ====== -->
+<hr class="divider">
+<div class="section hk-section">
+  <div class="section-title">🇭🇰 港股尾盘扫描（15:30 收盘前）</div>
+
+  <!-- 大盘状态 -->
+  <div class="grid2" style="grid-template-columns:1fr 1fr; margin-bottom:14px;">
+    <div class="card">
+      <h3>恒生指数 (HSI)</h3>
+      <div class="val neg">25,461.37</div>
+      <div class="sub neg">▼ -189.75 (-0.74%)</div>
+      <div class="sub neu">5日-3.52% | 年内-0.66%</div>
+    </div>
+    <div class="card">
+      <h3>恒生科技 (HSTECH)</h3>
+      <div class="val neg">4,792.97</div>
+      <div class="sub neg">▼ -80.85 (-1.66%)</div>
+      <div class="sub neu">5日-5.58% | 20日-3.44%</div>
+    </div>
+  </div>
+
+  <!-- 大盘状态机 -->
+  <div class="alert">
+    🔴 <strong>大盘状态：Risk-Off（偏向）</strong><br>
+    恒生指数5日-3.52%、20日-2.68%；恒科指数5日-5.58%、20日-3.44%，双指数均在近期高点明显回调。52周高28,056，当前25,461距高点已下跌9.2%。港股与A股今日同步走弱，叠加美联储鹰爪信号（新华社消息"可能因通胀高企收紧货币政策"），今日港股环境判定为：<strong>Risk-Off</strong>，过夜需收紧止损。
+  </div>
+
+  <!-- 持仓检查 -->
+  <div style="margin-top:14px;">
+    <strong style="color:#fff;">📋 港股正式账户持仓最终检查</strong>
+    <div class="info" style="margin-top:8px;">
+      📊 根据运维记忆（2026-05-15~2026-05-21更新）：<br>
+      • <strong>148.HK 建滔集团</strong>：已于2026-05-15主动卖出（大盘过热锁利），当前<strong>无持仓</strong>。今日建滔集团 54.30（-1.63%），资金轻微净流入+8.21百万HKD（主力净流），方向偏多但已无持仓。<br>
+      • <strong>3486.HK</strong>：已于2026-05-07清仓，代码查询无数据，当前<strong>无持仓</strong>。<br>
+      • <strong>2677.HK 卓正医疗</strong>（重点关注）：今日-5.86%（24.10 HKD），52周高90.85，年内-59.77%，资金极度枯竭（主力净流0，零机构关注），近期趋势持续弱势。<strong>无持仓，不建议建仓</strong>。<br>
+      <br>
+      ✅ <strong>港股正式账户当前持仓清零</strong>，无需执行止损更新操作。
+    </div>
+  </div>
+
+  <!-- HKD现金确认 -->
+  <div style="margin-top:12px;">
+    <strong style="color:#fff;">💰 HKD现金状态</strong>
+    <div class="warn" style="margin-top:8px;">
+      ⚠️ 注意：港股HKD资金与美股USD资金<strong>严格隔离</strong>。本次无法通过长桥API实时读取HKD余额（API需运行knotclaw.py），根据历史记录推断：自5月15日建滔集团卖出后，HKD现金应有余额（建滔持仓已变现）。但具体金额需通过长桥App或knotclaw.py确认。<br>
+      <strong>操作原则：若无法确认HKD现金，本次港股尾盘不执行买入操作，防止触发融资。</strong>
+    </div>
+  </div>
+
+  <!-- 港股观察池扫描 -->
+  <div style="margin-top:14px;">
+    <strong style="color:#fff;">🔭 港股观察池评分扫描</strong>
+    <table style="margin-top:8px;">
+      <thead><tr><th>代码</th><th>名称</th><th>收盘价</th><th>涨跌%</th><th>5日%</th><th>年内%</th><th>资金</th><th>技术信号</th><th>评分估算</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>hk00148</td><td>建滔集团</td><td>54.30</td><td class="neg">-1.63%</td><td class="neg">-0.64%</td>
+          <td class="pos">+84.95%</td><td class="pos">净流入+8M</td><td class="neu">轻微多头</td>
+          <td class="neu">~55/100（估）</td>
+          <td><span class="tag tag-yellow">不满足≥70分门槛</span></td>
+        </tr>
+        <tr>
+          <td>hk02677</td><td>卓正医疗</td><td>24.10</td><td class="neg">-5.86%</td><td class="neg">-14.84%</td>
+          <td class="neg">-59.77%</td><td class="neg">净流出-200K</td><td class="neg">空头</td>
+          <td class="neg">~25/100（估）</td>
+          <td><span class="tag tag-red">❌ 远不达标</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ok" style="margin-top:8px;">
+      ✅ 港股观察池今日无标的达到买入评分门槛（≥70分）。大盘Risk-Off状态下阈值上调，当前无新建仓条件。
+    </div>
+  </div>
+
+  <!-- 港股过夜建议 -->
+  <div style="margin-top:14px;">
+    <strong style="color:#fff;">🌙 过夜风险评估</strong>
+    <div class="alert" style="margin-top:8px;">
+      🔴 <strong>过夜建议：Risk-Off，不建议新建港股仓位过夜</strong><br>
+      • 恒指今日-0.74%，已连续5日累计-3.52%，技术面短期偏弱<br>
+      • 美联储加息预期抬升（新华社消息），外部压力上升<br>
+      • 港股正式账户当前持仓为零，无需评估过夜持仓风险<br>
+      • 明日为周五，若建仓则面临周末不可控风险，更需谨慎
+    </div>
+  </div>
+
+  <!-- 港股汇总 -->
+  <div class="card" style="margin-top:12px; background: rgba(188,140,255,.05); border-color: rgba(188,140,255,.25);">
+    <h3 style="color:var(--purple);">🇭🇰 港股尾盘汇总</h3>
+    <div style="margin-top:8px; color:#fff; font-size:15px; font-weight:600;">
+      港股无操作
+    </div>
+    <div style="margin-top:6px; color:var(--text2);">
+      持仓清零 → 无止损更新 | 观察池无达标标的 → 无买入 | Risk-Off → 不建议新建仓
+    </div>
+  </div>
+</div>
+
+<!-- 数据说明 -->
+<div class="section">
+  <div class="section-title">📝 数据说明与置信度</div>
+  <table>
+    <thead><tr><th>数据项</th><th>状态</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>交易日验证</td><td><span class="tag tag-green">✅</span></td><td>实时行情确认（b7_calendar JSON错误已知，用行情替代）</td></tr>
+      <tr><td>大盘指数行情</td><td><span class="tag tag-green">✅</span></td><td>westock-data quote，数据截至14:30</td></tr>
+      <tr><td>成交额20日均值</td><td><span class="tag tag-green">✅</span></td><td>基于上证+深证K线数据计算，精确</td></tr>
+      <tr><td>板块涨跌幅</td><td><span class="tag tag-green">✅</span></td><td>申万一级31个行业，sector --rank</td></tr>
+      <tr><td>观察池个股行情</td><td><span class="tag tag-green">✅</span></td><td>8只个股，westock-data quote</td></tr>
+      <tr><td>观察池主力资金</td><td><span class="tag tag-green">✅</span></td><td>8只个股，westock-data asfund</td></tr>
+      <tr><td>北向资金实时数据</td><td><span class="tag tag-yellow">⚠️ 估算</span></td><td>接口不直接提供北向实时，基于新闻面推断</td></tr>
+      <tr><td>七派会审</td><td><span class="tag tag-yellow">⚠️ 简化</span></td><td>seven_panel_data.js依赖完整接口，部分接口异常，本次用评分替代</td></tr>
+      <tr><td>港股持仓确认</td><td><span class="tag tag-yellow">⚠️ 基于记忆</span></td><td>长桥API未实时调用，基于ops记忆推断</td></tr>
+      <tr><td>港股HKD余额</td><td><span class="tag tag-red">❌ 未确认</span></td><td>需knotclaw.py实时读取，本次未执行</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  KnotClaw · stock-analysis-hsj + westock-data · 2026-05-21 14:32 北京时间<br>
+  数据来源：腾讯自选股 | 仅供参考，不构成投资建议
+</div>
+
+</div>
+</body>
+</html>

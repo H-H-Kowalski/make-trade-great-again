@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnotClaw · 2026-05-15 周五</title>
+<style>
+
+:root{
+  --bg:#0a0f1e;--card:#111827;--card2:#0f172a;--border:#1e293b;--border2:#2d3748;
+  --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;
+  --purple:#8b5cf6;--cyan:#06b6d4;--orange:#f97316;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC",sans-serif;padding:20px 16px;min-height:100vh;}
+.container{max-width:980px;margin:0 auto;}
+a{color:var(--accent);text-decoration:none;}
+/* BACK */
+.back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;margin-bottom:20px;padding:6px 14px;border:1px solid var(--border);border-radius:7px;transition:all .2s;}
+.back:hover{border-color:var(--accent);color:var(--accent);}
+/* HEADER */
+.report-header{margin-bottom:24px;}
+.report-title{font-size:24px;font-weight:800;margin-bottom:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.report-sub{color:var(--muted);font-size:13px;}
+/* PART DIVIDER */
+.part-divider{display:flex;align-items:center;gap:12px;margin:28px 0 18px;}
+.part-divider-line{flex:1;height:1px;background:var(--border);}
+.part-title{font-size:17px;font-weight:800;padding:6px 18px;border-radius:20px;white-space:nowrap;}
+.part-us{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.25);}
+.part-cn{background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.25);}
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.stat-label{color:var(--muted);font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.stat-val{font-size:16px;font-weight:700;}
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;transition:border-color .2s;}
+.card:hover{border-color:rgba(59,130,246,0.4);}
+.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:12px;}
+td{padding:10px 10px;border-bottom:1px solid rgba(30,41,59,0.5);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(59,130,246,0.03);}
+/* BADGES */
+.tag{background:rgba(59,130,246,0.12);color:#60a5fa;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.tag-sim{background:rgba(139,92,246,0.12);color:#a78bfa;}
+.badge{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;}
+.badge-buy{background:rgba(16,185,129,0.15);color:#10b981;}
+.badge-sell{background:rgba(239,68,68,0.15);color:#ef4444;}
+.badge-hold{background:rgba(100,116,139,0.15);color:#94a3b8;}
+.badge-warn{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.badge-watch{background:rgba(6,182,212,0.15);color:#22d3ee;}
+.badge-d{background:rgba(16,185,129,0.15);color:#10b981;}
+.badge-p{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.badge-e{background:rgba(239,68,68,0.15);color:#ef4444;}
+.badge-f{background:rgba(59,130,246,0.15);color:#60a5fa;}
+/* PNL */
+.pnl-pos{background:rgba(16,185,129,0.12);color:#10b981;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.pnl-neg{background:rgba(239,68,68,0.12);color:#ef4444;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.pnl-flat{background:rgba(100,116,139,0.12);color:#94a3b8;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+/* REASON BOX */
+.reason-box{background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.18);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:13px;line-height:1.8;color:#cbd5e1;}
+.reason-box strong{color:var(--accent);}
+/* CN PICK CARD */
+.cn-pick{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;transition:border-color .2s;}
+.cn-pick:hover{border-color:rgba(245,158,11,0.4);}
+.cn-pick-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.cn-pick-ticker{font-size:16px;font-weight:800;font-family:monospace;color:#fbbf24;background:rgba(245,158,11,0.1);padding:3px 10px;border-radius:6px;}
+.cn-pick-name{font-size:13px;color:var(--muted2);}
+.cn-pick-price{font-size:15px;font-weight:700;}
+.cn-pick-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.cn-meta-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.cn-meta-label{font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.cn-meta-val{font-size:13px;font-weight:700;}
+.cn-stoploss{color:var(--red);border-color:rgba(239,68,68,0.25)!important;background:rgba(239,68,68,0.05)!important;}
+.cn-target{color:var(--green);border-color:rgba(16,185,129,0.25)!important;background:rgba(16,185,129,0.05)!important;}
+.cn-horizon{color:var(--yellow);}
+.cn-reason{font-size:13px;color:var(--muted2);line-height:1.8;margin-bottom:10px;}
+.cn-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.cn-tag{font-size:10px;padding:2px 8px;background:rgba(255,255,255,0.05);border-radius:4px;color:var(--muted);}
+/* HOLDING STATUS */
+.holding-active{border-left:3px solid var(--green)!important;}
+.holding-watching{border-left:3px solid var(--yellow)!important;}
+.holding-exit{border-left:3px solid var(--red)!important;opacity:0.7;}
+/* SCAN SUMMARY */
+.scan-summary{background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.15);border-radius:12px;padding:16px 18px;margin-bottom:16px;font-size:13px;line-height:1.8;color:#cbd5e1;}
+.scan-summary strong{color:#fbbf24;}
+/* MARKET DATA */
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.mkt-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.mkt-name{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.mkt-val{font-size:14px;font-weight:700;}
+.mkt-chg{font-size:11px;margin-top:2px;}
+/* SIGNAL ROWS */
+.signal-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.signal-row:last-child{border-bottom:none;}
+.signal-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.signal-body{flex:1;}
+.signal-title{font-weight:600;font-size:13px;margin-bottom:3px;}
+.signal-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+@media(max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .cn-pick-meta{grid-template-columns:repeat(2,1fr);}
+  .mkt-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a href="../main.html" class="back">← 返回总览</a>
+
+  <div class="report-header">
+    <div class="report-title">📅 2026-05-15&nbsp;&nbsp;<span style="font-size:16px;font-weight:400;-webkit-text-fill-color:var(--muted)">周五</span></div>
+    <div class="report-sub">KnotClaw 无感情交易执行系统 · 自动生成</div>
+  </div>
+
+  <!-- 顶部数据摘要 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">美股情绪</div>
+      <div class="stat-val" style="color:#22c55e">贪婪</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">正式仓操作</div>
+      <div class="stat-val">0 笔</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">模拟仓操作</div>
+      <div class="stat-val">1 笔</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">A股推荐</div>
+      <div class="stat-val" style="color:var(--yellow)">0 只</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- PART 1: 美股日报                       -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <span class="part-title part-us">🇺🇸 Part 1 · 美股日报</span>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <!-- 美股大盘 -->
+  <div class="mkt-grid">
+    <div class="mkt-item">
+      <div class="mkt-name">S&P 500</div>
+      <div class="mkt-val">SPX</div>
+      <div class="mkt-chg" style="color:var(--green)">+0.81%</div>
+    </div>
+    <div class="mkt-item">
+      <div class="mkt-name">Nasdaq 100</div>
+      <div class="mkt-val">NDX</div>
+      <div class="mkt-chg" style="color:var(--green)">+0.78%</div>
+    </div>
+    <div class="mkt-item">
+      <div class="mkt-name">VIX 恐慌指数</div>
+      <div class="mkt-val">~17（Risk-On）</div>
+      <div class="mkt-chg" style="color:var(--muted)">波动率</div>
+    </div>
+  </div>
+  <div class="reason-box" style="margin-bottom:14px">大盘Risk-On，QQQ/SPY均在MA20/MA50上方。QQQ收720.27(MA20=677, MA50=629)，SPY收748.29(MA20=722, MA50=688)。大盘全面强势，半导体SOXX+0.62%，金融XLF+0.66%。大盘处于阶段性高位，整体情绪偏多但需警惕高位回调风险。</div>
+
+  <!-- 正式仓持仓快照 -->
+  <div class="card">
+    <div class="card-title">🔴 正式账户持仓快照 <span style="font-size:11px;color:var(--muted);font-weight:400">KnotClaw操作仓</span></div>
+    <table>
+      <thead><tr><th>标的</th><th>股数</th><th>成本</th><th>现价</th><th>收益率</th><th>止损位</th></tr></thead>
+      <tbody><tr>
+              <td><span class="tag">LITE.US</span></td>
+              <td style="color:var(--muted);font-size:12px">3</td>
+              <td style="font-family:monospace;font-size:12px">$976.47</td>
+              <td style="font-family:monospace;font-size:12px">$1002.77</td>
+              <td><span class="pnl-pos">+2.7%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$916.66 / KnotClaw部分$871.89</span></td>
+            </tr><tr>
+              <td><span class="tag">HSBC.US</span></td>
+              <td style="color:var(--muted);font-size:12px">84</td>
+              <td style="font-family:monospace;font-size:12px">$86.96</td>
+              <td style="font-family:monospace;font-size:12px">$90.97</td>
+              <td><span class="pnl-pos">+4.6%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$86.44</span></td>
+            </tr><tr>
+              <td><span class="tag">AXTI.US</span></td>
+              <td style="color:var(--muted);font-size:12px">51</td>
+              <td style="font-family:monospace;font-size:12px">$71.51</td>
+              <td style="font-family:monospace;font-size:12px">$114.28</td>
+              <td><span class="pnl-pos">+59.8%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$85.81</span></td>
+            </tr><tr>
+              <td><span class="tag">EWY.US</span></td>
+              <td style="color:var(--muted);font-size:12px">15</td>
+              <td style="font-family:monospace;font-size:12px">$126.94</td>
+              <td style="font-family:monospace;font-size:12px">$190.90</td>
+              <td><span class="pnl-pos">+50.4%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$152.32</span></td>
+            </tr><tr>
+              <td><span class="tag">148.HK</span></td>
+              <td style="color:var(--muted);font-size:12px">500</td>
+              <td style="font-family:monospace;font-size:12px">HK$57.10</td>
+              <td style="font-family:monospace;font-size:12px">HK$54.65</td>
+              <td><span class="pnl-neg">-4.3%</span></td>
+              <td><span style="color:var(--red);font-size:11px">HK$48.00</span></td>
+            </tr></tbody>
+    </table>
+  </div>
+
+  <!-- 正式仓操作记录 -->
+  <div class="card">
+    <div class="card-title">📋 正式账户今日操作</div>
+    <table>
+      <thead><tr><th>标的</th><th>操作</th><th>原因</th><th>结果</th><th>价格</th></tr></thead>
+      <tbody><tr>
+              <td><span class="tag">LITE.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">置信度55/100 < 阈值60（BB=81%高位惩罚-3分，富途20+技术18+辩论20=58-3=55）。收盘-2.68%，AXTI拖累科技情绪，但趋势UP+RSI健康。止损$916.66/871.89 安全距13%</td>
+              <td style="font-size:12px">继续过夜持有，止损单已更新</td>
+              <td style="font-size:11px;color:var(--muted)">$1002.77</td>
+            </tr><tr>
+              <td><span class="tag">HSBC.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">浮盈4.6%<5%，止损不移动。趋势UP，RSI=53.66健康。持仓稳定，收盘+0.38%</td>
+              <td style="font-size:12px">继续过夜持有，止损单已维护</td>
+              <td style="font-size:11px;color:var(--muted)">$90.97</td>
+            </tr><tr>
+              <td><span class="tag">AXTI.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">置信度50/100（RSI=72.7高位+高位惩罚-3）< 阈值60。收盘-6.28%但浮盈仍+59.8%，止损$85.81（锁定20%）距离24.9%充裕。止损单已更新</td>
+              <td style="font-size:12px">继续过夜持有，止损单已更新 order_id=1239657066306473984</td>
+              <td style="font-size:11px;color:var(--muted)">$114.28</td>
+            </tr><tr>
+              <td><span class="tag">EWY.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">浮盈50.4%，锁定20%利润止损$152.32，距离20.2%充裕。收盘+1.20%强势。止损单已更新</td>
+              <td style="font-size:12px">继续过夜持有，止损单已更新 order_id=1239657084203569152</td>
+              <td style="font-size:11px;color:var(--muted)">$190.90</td>
+            </tr><tr>
+              <td><span class="tag">148.HK</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">港股收盘-5.29%，浮亏-4.3%，止损$48.00距离12.2%安全。富途OpenD超时，长桥估值替代评分16/25，总分28/70 < 阈值70</td>
+              <td style="font-size:12px">继续持有，等港股反弹信号</td>
+              <td style="font-size:11px;color:var(--muted)">HK$54.65</td>
+            </tr></tbody>
+    </table>
+    <div class="reason-box"><strong>🧠 今日操作逻辑：</strong>收盘决战期（2026-05-15 03:05 BJ）。大盘Risk-On全速进攻模式，QQQ/SPY双均线上方。前置检查：正式持仓5只（LITE/HSBC/AXTI/EWY/148.HK）与记忆完全一致，无异常止损触发。正式账户USD现金$1,027.06（KnotClaw可支配$-973，无法新开仓）。止损线核查：5只标的均安全，无临界预警。美股扫描：LITE 55分/AXTI 50分，均低于阈值60，全部HOLD。模拟账户APP.US触发BUY(61分)但现金$187不足$800被拦截。GEV专项：现价$1,081.80（目标建仓区$1,040-1,060），价格略高于建仓区，RSI=39.6健康，量比0.4x偏低，暂不建仓等回调。补充扫描触发条件：LITE收盘评分55（55-69区间①），符合触发条件。</div>
+  </div>
+
+  <!-- 模拟仓持仓快照 -->
+  <div class="card">
+    <div class="card-title">🟣 模拟账户持仓快照</div>
+    <table>
+      <thead><tr><th>标的</th><th>股数</th><th>成本</th><th>现价</th><th>收益率</th><th>止损位</th></tr></thead>
+      <tbody><tr>
+              <td><span class="tag tag-sim">HSBC.US</span></td>
+              <td style="color:var(--muted);font-size:12px">223</td>
+              <td style="font-family:monospace;font-size:12px">$85.00</td>
+              <td style="font-family:monospace;font-size:12px">$90.97</td>
+              <td><span class="pnl-pos">+7.0%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$85.00</span></td>
+            </tr><tr>
+              <td><span class="tag tag-sim">AXTI.US</span></td>
+              <td style="color:var(--muted);font-size:12px">175</td>
+              <td style="font-family:monospace;font-size:12px">$74.12</td>
+              <td style="font-family:monospace;font-size:12px">$114.28</td>
+              <td><span class="pnl-pos">+54.2%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$88.94</span></td>
+            </tr><tr>
+              <td><span class="tag tag-sim">ARM.US</span></td>
+              <td style="color:var(--muted);font-size:12px">57</td>
+              <td style="font-family:monospace;font-size:12px">$147.31</td>
+              <td style="font-family:monospace;font-size:12px">$218.07</td>
+              <td><span class="pnl-pos">+48.0%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$173.83</span></td>
+            </tr><tr>
+              <td><span class="tag tag-sim">GOOGL.US</span></td>
+              <td style="color:var(--muted);font-size:12px">212</td>
+              <td style="font-family:monospace;font-size:12px">$291.54</td>
+              <td style="font-family:monospace;font-size:12px">$398.29</td>
+              <td><span class="pnl-pos">+36.6%</span></td>
+              <td><span style="color:var(--red);font-size:11px">$358.59</span></td>
+            </tr></tbody>
+    </table>
+  </div>
+
+  <!-- 模拟仓操作记录 -->
+  <div class="card">
+    <div class="card-title">📋 模拟账户今日操作</div>
+    <table>
+      <thead><tr><th>标的</th><th>操作</th><th>原因</th><th>结果</th><th>价格</th></tr></thead>
+      <tbody><tr>
+              <td><span class="tag">APP.US</span></td>
+              <td><span class="badge badge-hold">BUY信号被拦截</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">置信度61/100（富途20+技术21+辩论20=61，Risk-On阈值60）达到买入阈值，但模拟账户现金$187 < 最小下单额$800，被拦截</td>
+              <td style="font-size:12px">BUY信号有效，现金不足无法执行。等待现金补充后下次执行</td>
+              <td style="font-size:11px;color:var(--muted)">$486.09</td>
+            </tr><tr>
+              <td><span class="tag">AXTI.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">置信度50/100 < 阈值60，止损维护$88.94</td>
+              <td style="font-size:12px">止损单已更新 order_id=1239659019472211968</td>
+              <td style="font-size:11px;color:var(--muted)">$114.28</td>
+            </tr><tr>
+              <td><span class="tag">GOOGL.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">置信度40/100（RSI=80.7超买+BB=80%惩罚），止损维护$358.59</td>
+              <td style="font-size:12px">止损单已更新 order_id=1239659003634528256</td>
+              <td style="font-size:11px;color:var(--muted)">$398.29</td>
+            </tr><tr>
+              <td><span class="tag">ARM.US</span></td>
+              <td><span class="badge badge-hold">HOLD</span> <span class="badge badge-d">D需求</span></td>
+              <td style="font-size:12px;color:var(--muted2)">富途=HOLD，总置信度0，止损维护$173.83</td>
+              <td style="font-size:12px">止损单已更新 order_id=1239659034420715520</td>
+              <td style="font-size:11px;color:var(--muted)">$218.07</td>
+            </tr></tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- PART 2: A股扫描                        -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <span class="part-title part-cn">🇨🇳 Part 2 · A股扫描</span>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <!-- A股大盘：只保留一行极简摘要，不铺大盘数据 -->
+  
+
+  <!-- A股已持仓盯盘状态 -->
+  
+
+  <!-- A股今日推荐 -->
+  <div class="card">
+    <div class="card-title">
+      ✨ A股今日推荐
+      <span style="font-size:11px;color:var(--muted);font-weight:400">每只均含止损位·买入后持续追踪</span>
+      <span style="font-size:10px;padding:2px 8px;background:rgba(245,158,11,0.1);color:var(--yellow);border-radius:4px;margin-left:auto">驱动力: D需求 P政策 E情绪 F资金</span>
+    </div>
+    <div style="text-align:center;padding:24px;color:var(--muted)">今日A股无强推标的</div>
+  </div>
+
+</div>
+</body>
+</html>

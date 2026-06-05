@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnotClaw · 2026-04-23 周四</title>
+<style>
+
+:root{
+  --bg:#0a0f1e;--card:#111827;--card2:#0f172a;--border:#1e293b;--border2:#2d3748;
+  --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;
+  --purple:#8b5cf6;--cyan:#06b6d4;--orange:#f97316;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC",sans-serif;padding:20px 16px;min-height:100vh;}
+.container{max-width:980px;margin:0 auto;}
+a{color:var(--accent);text-decoration:none;}
+/* BACK */
+.back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;margin-bottom:20px;padding:6px 14px;border:1px solid var(--border);border-radius:7px;transition:all .2s;}
+.back:hover{border-color:var(--accent);color:var(--accent);}
+/* HEADER */
+.report-header{margin-bottom:24px;}
+.report-title{font-size:24px;font-weight:800;margin-bottom:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.report-sub{color:var(--muted);font-size:13px;}
+/* PART DIVIDER */
+.part-divider{display:flex;align-items:center;gap:12px;margin:28px 0 18px;}
+.part-divider-line{flex:1;height:1px;background:var(--border);}
+.part-title{font-size:17px;font-weight:800;padding:6px 18px;border-radius:20px;white-space:nowrap;}
+.part-us{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.25);}
+.part-cn{background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.25);}
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.stat-label{color:var(--muted);font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.stat-val{font-size:16px;font-weight:700;}
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;transition:border-color .2s;}
+.card:hover{border-color:rgba(59,130,246,0.4);}
+.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:12px;}
+td{padding:10px 10px;border-bottom:1px solid rgba(30,41,59,0.5);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(59,130,246,0.03);}
+/* BADGES */
+.tag{background:rgba(59,130,246,0.12);color:#60a5fa;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.tag-sim{background:rgba(139,92,246,0.12);color:#a78bfa;}
+.badge{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;}
+.badge-buy{background:rgba(16,185,129,0.15);color:#10b981;}
+.badge-sell{background:rgba(239,68,68,0.15);color:#ef4444;}
+.badge-hold{background:rgba(100,116,139,0.15);color:#94a3b8;}
+.badge-warn{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.badge-watch{background:rgba(6,182,212,0.15);color:#22d3ee;}
+.badge-d{background:rgba(16,185,129,0.15);color:#10b981;}
+.badge-p{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.badge-e{background:rgba(239,68,68,0.15);color:#ef4444;}
+.badge-f{background:rgba(59,130,246,0.15);color:#60a5fa;}
+/* PNL */
+.pnl-pos{background:rgba(16,185,129,0.12);color:#10b981;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.pnl-neg{background:rgba(239,68,68,0.12);color:#ef4444;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+.pnl-flat{background:rgba(100,116,139,0.12);color:#94a3b8;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700;}
+/* REASON BOX */
+.reason-box{background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.18);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:13px;line-height:1.8;color:#cbd5e1;}
+.reason-box strong{color:var(--accent);}
+/* CN PICK CARD */
+.cn-pick{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;transition:border-color .2s;}
+.cn-pick:hover{border-color:rgba(245,158,11,0.4);}
+.cn-pick-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.cn-pick-ticker{font-size:16px;font-weight:800;font-family:monospace;color:#fbbf24;background:rgba(245,158,11,0.1);padding:3px 10px;border-radius:6px;}
+.cn-pick-name{font-size:13px;color:var(--muted2);}
+.cn-pick-price{font-size:15px;font-weight:700;}
+.cn-pick-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.cn-meta-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.cn-meta-label{font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.cn-meta-val{font-size:13px;font-weight:700;}
+.cn-stoploss{color:var(--red);border-color:rgba(239,68,68,0.25)!important;background:rgba(239,68,68,0.05)!important;}
+.cn-target{color:var(--green);border-color:rgba(16,185,129,0.25)!important;background:rgba(16,185,129,0.05)!important;}
+.cn-horizon{color:var(--yellow);}
+.cn-reason{font-size:13px;color:var(--muted2);line-height:1.8;margin-bottom:10px;}
+.cn-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.cn-tag{font-size:10px;padding:2px 8px;background:rgba(255,255,255,0.05);border-radius:4px;color:var(--muted);}
+/* HOLDING STATUS */
+.holding-active{border-left:3px solid var(--green)!important;}
+.holding-watching{border-left:3px solid var(--yellow)!important;}
+.holding-exit{border-left:3px solid var(--red)!important;opacity:0.7;}
+/* SCAN SUMMARY */
+.scan-summary{background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.15);border-radius:12px;padding:16px 18px;margin-bottom:16px;font-size:13px;line-height:1.8;color:#cbd5e1;}
+.scan-summary strong{color:#fbbf24;}
+/* MARKET DATA */
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.mkt-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.mkt-name{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.mkt-val{font-size:14px;font-weight:700;}
+.mkt-chg{font-size:11px;margin-top:2px;}
+/* SIGNAL ROWS */
+.signal-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.signal-row:last-child{border-bottom:none;}
+.signal-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.signal-body{flex:1;}
+.signal-title{font-weight:600;font-size:13px;margin-bottom:3px;}
+.signal-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+@media(max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .cn-pick-meta{grid-template-columns:repeat(2,1fr);}
+  .mkt-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a href="../main.html" class="back">← 返回总览</a>
+
+  <div class="report-header">
+    <div class="report-title">📅 2026-04-23&nbsp;&nbsp;<span style="font-size:16px;font-weight:400;-webkit-text-fill-color:var(--muted)">周四</span></div>
+    <div class="report-sub">KnotClaw 无感情交易执行系统 · 自动生成</div>
+  </div>
+
+  <!-- 顶部数据摘要 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">美股情绪</div>
+      <div class="stat-val" style="color:#6366f1">中性</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">正式仓操作</div>
+      <div class="stat-val">0 笔</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">模拟仓操作</div>
+      <div class="stat-val">0 笔</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">A股推荐</div>
+      <div class="stat-val" style="color:var(--yellow)">0 只</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- PART 1: 美股日报                       -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <span class="part-title part-us">🇺🇸 Part 1 · 美股日报</span>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <!-- 美股大盘 -->
+  <div class="mkt-grid">
+    <div class="mkt-item">
+      <div class="mkt-name">S&P 500</div>
+      <div class="mkt-val">SPX</div>
+      <div class="mkt-chg" style="color:var(--muted2)">0.00%</div>
+    </div>
+    <div class="mkt-item">
+      <div class="mkt-name">Nasdaq 100</div>
+      <div class="mkt-val">NDX</div>
+      <div class="mkt-chg" style="color:var(--muted2)">0.00%</div>
+    </div>
+    <div class="mkt-item">
+      <div class="mkt-name">VIX 恐慌指数</div>
+      <div class="mkt-val">-</div>
+      <div class="mkt-chg" style="color:var(--muted)">波动率</div>
+    </div>
+  </div>
+  
+
+  <!-- 正式仓持仓快照 -->
+  <div class="card">
+    <div class="card-title">🔴 正式账户持仓快照 <span style="font-size:11px;color:var(--muted);font-weight:400">KnotClaw操作仓</span></div>
+    <table>
+      <thead><tr><th>标的</th><th>股数</th><th>成本</th><th>现价</th><th>收益率</th><th>止损位</th></tr></thead>
+      <tbody><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">暂无持仓</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- 正式仓操作记录 -->
+  <div class="card">
+    <div class="card-title">📋 正式账户今日操作</div>
+    <table>
+      <thead><tr><th>标的</th><th>操作</th><th>原因</th><th>结果</th><th>价格</th></tr></thead>
+      <tbody><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px">今日无操作</td></tr></tbody>
+    </table>
+    
+  </div>
+
+  <!-- 模拟仓持仓快照 -->
+  <div class="card">
+    <div class="card-title">🟣 模拟账户持仓快照</div>
+    <table>
+      <thead><tr><th>标的</th><th>股数</th><th>成本</th><th>现价</th><th>收益率</th><th>止损位</th></tr></thead>
+      <tbody><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">暂无持仓</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- 模拟仓操作记录 -->
+  <div class="card">
+    <div class="card-title">📋 模拟账户今日操作</div>
+    <table>
+      <thead><tr><th>标的</th><th>操作</th><th>原因</th><th>结果</th><th>价格</th></tr></thead>
+      <tbody><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px">今日无操作</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- PART 2: A股扫描                        -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <span class="part-title part-cn">🇨🇳 Part 2 · A股扫描</span>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <!-- A股大盘：只保留一行极简摘要，不铺大盘数据 -->
+  
+
+  <!-- A股已持仓盯盘状态 -->
+  
+
+  <!-- A股今日推荐 -->
+  <div class="card">
+    <div class="card-title">
+      ✨ A股今日推荐
+      <span style="font-size:11px;color:var(--muted);font-weight:400">每只均含止损位·买入后持续追踪</span>
+      <span style="font-size:10px;padding:2px 8px;background:rgba(245,158,11,0.1);color:var(--yellow);border-radius:4px;margin-left:auto">驱动力: D需求 P政策 E情绪 F资金</span>
+    </div>
+    <div style="text-align:center;padding:24px;color:var(--muted)">今日A股无强推标的</div>
+  </div>
+
+</div>
+</body>
+</html>
